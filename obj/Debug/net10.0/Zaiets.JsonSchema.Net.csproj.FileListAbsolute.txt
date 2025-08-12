@@ -1,0 +1,13 @@
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.GeneratedMSBuildEditorConfig.editorconfig
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.AssemblyInfoInputs.cache
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.AssemblyInfo.cs
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.csproj.CoreCompileInputs.cache
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/bin/Debug/net10.0/Zaiets.JsonSchema.Net.deps.json
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/bin/Debug/net10.0/Zaiets.JsonSchema.Net.dll
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/bin/Debug/net10.0/Zaiets.JsonSchema.Net.pdb
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/bin/Debug/net10.0/Zaiets.JsonSchema.Net.xml
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.dll
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/refint/Zaiets.JsonSchema.Net.dll
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.xml
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/Zaiets.JsonSchema.Net.pdb
+/tmp/nuget-packages/Zaiets.JsonSchema.Net/obj/Debug/net10.0/ref/Zaiets.JsonSchema.Net.dll

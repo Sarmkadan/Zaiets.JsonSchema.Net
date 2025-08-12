@@ -1,0 +1,401 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Zaiets.JsonSchema.Net</name>
+    </assembly>
+    <members>
+        <member name="T:Zaiets.JsonSchema.Net.JsonSchemaBuilder">
+            <summary>
+            Fluent builder for constructing <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/> instances programmatically.
+            </summary>
+            <example>
+            <code>
+            var schema = JsonSchemaBuilder.New()
+                .ObjectType()
+                .Title("User")
+                .Property("name", JsonSchemaBuilder.StringType(b => b.MinLength(1).MaxLength(100)), required: true)
+                .Property("email", JsonSchemaBuilder.StringType(b => b.Format(SchemaFormats.Email)), required: true)
+                .Property("age", JsonSchemaBuilder.IntegerType(b => b.Minimum(0).Maximum(150)))
+                .NoAdditionalProperties()
+                .Build();
+            </code>
+            </example>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaBuilder.New">
+            <summary>Creates a new empty builder.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaBuilder.Type(System.String)">
+            <summary>Sets the type to a single JSON Schema type string (e.g. "string", "object").</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaBuilder.Types(System.String[])">
+            <summary>Sets multiple types (e.g. ["string", "null"] for nullable in 2020-12).</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaBuilder.ExclusiveMinimum(System.Double)">
+            <summary>Sets exclusiveMinimum as a number (Draft 2020-12 semantics).</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaBuilder.ExclusiveMaximum(System.Double)">
+            <summary>Sets exclusiveMaximum as a number (Draft 2020-12 semantics).</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaBuilder.Build">
+            <summary>Builds and returns the completed <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/>.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.JsonSchemaDocument">
+            <summary>
+            Represents a JSON Schema document. Supports Draft 7 and Draft 2020-12.
+            Serializes cleanly to JSON via <see cref="M:Zaiets.JsonSchema.Net.JsonSchemaDocument.ToJson(System.Boolean)"/> or <c>JsonSerializer</c>.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaDocument.Type">
+            <summary>
+            The JSON type keyword. Assign a <see cref="T:System.Text.Json.Nodes.JsonValue"/> for a single type
+            (e.g. <c>JsonValue.Create("string")</c>) or a <see cref="T:System.Text.Json.Nodes.JsonArray"/> for multiple
+            (e.g. <c>new JsonArray("string", "null")</c>).
+            Use <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaBuilder"/> for a fluent alternative.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaDocument.AdditionalProperties">
+            <summary>
+            Use <c>JsonValue.Create(false)</c> to disallow additional properties,
+            or assign a <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/> serialized via
+            <c>JsonSerializer.SerializeToNode(schema)</c>.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaDocument.ExclusiveMinimum">
+            <summary>Draft 7: boolean. Draft 2020-12: number.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaDocument.ExclusiveMaximum">
+            <summary>Draft 7: boolean. Draft 2020-12: number.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaDocument.Extensions">
+            <summary>Custom extension data. Keys should use the "x-" prefix convention.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaDocument.ToJson(System.Boolean)">
+            <summary>Serializes this schema to a JSON string.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaDocument.FromJson(System.String)">
+            <summary>Deserializes a JSON Schema from a JSON string.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaDocument.Clone">
+            <summary>Deep-clones this schema via JSON round-trip.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.ExternalDocumentation">
+            <summary>Represents an OpenAPI-style external documentation reference.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.JsonSchemaGenerator">
+            <summary>
+            Generates <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/> instances from CLR types using reflection.
+            Reads <see cref="N:System.ComponentModel.DataAnnotations"/> attributes and the custom
+            <c>Schema*</c> attributes defined in this library.
+            </summary>
+        </member>
+        <member name="F:Zaiets.JsonSchema.Net.JsonSchemaGenerator.Default">
+            <summary>A shared instance with default options. Suitable for most use-cases.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGenerator.Registry">
+            <summary>The registry used to cache generated schemas.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaGenerator.Generate``1">
+            <summary>Generates a schema for <typeparamref name="T"/>.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaGenerator.Generate(System.Type)">
+            <summary>Generates a schema for the supplied CLR type.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions">
+            <summary>
+            Controls how <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaGenerator"/> produces JSON Schema documents.
+            </summary>
+        </member>
+        <member name="F:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.Default">
+            <summary>Default options: Draft 7, camelCase, nullable via anyOf.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.SchemaVersion">
+            <summary>JSON Schema specification version to target. Default: Draft7.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.IncludeSchemaVersion">
+            <summary>
+            When <c>true</c>, the root schema includes the <c>$schema</c> URI.
+            Disable when embedding in OpenAPI documents.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.IncludeDescriptions">
+            <summary>
+            When <c>true</c>, types with XML doc comments get their text mapped to <c>description</c>.
+            Currently reads from <see cref="T:Zaiets.JsonSchema.Net.SchemaDescriptionAttribute"/> and DataAnnotations Display.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.IncludeTypeTitles">
+            <summary>
+            When <c>true</c>, the type name is included as <c>title</c> on generated object schemas.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.UseOpenApiNullable">
+            <summary>
+            When <c>true</c>, nullable types use OpenAPI 3.0 <c>nullable: true</c> instead of
+            JSON Schema <c>anyOf [{…}, {type: "null"}]</c>.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.UseStringEnums">
+            <summary>
+            When <c>true</c>, enums are serialized as their string names.
+            When <c>false</c>, enums are serialized as integers.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.AnnotateEnumValues">
+            <summary>
+            When <c>true</c>, a readable comma-separated list of enum values is added to the <c>description</c>.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.AllowAdditionalProperties">
+            <summary>
+            When <c>false</c>, generated object schemas include <c>additionalProperties: false</c>.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.PropertyNameTransformer">
+            <summary>
+            Optional transform applied to each property name before it appears in the schema.
+            By default, property names are camelCased unless a <c>[JsonPropertyName]</c> attribute is present.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.ForOpenApi30">
+            <summary>
+            Preset for embedding schemas in OpenAPI 3.0 documents.
+            Disables the $schema header and uses <c>nullable: true</c>.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.ForOpenApi31">
+            <summary>
+            Preset for OpenAPI 3.1, which natively uses JSON Schema 2020-12.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.JsonSchemaGeneratorOptions.Strict">
+            <summary>
+            Strict preset: no additional properties allowed, all non-nullable fields are required.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions">
+            <summary>
+            Extension methods for adapting <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/> instances for
+            use in OpenAPI 3.0 and 3.1 documents.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.WithExtension(Zaiets.JsonSchema.Net.JsonSchemaDocument,System.String,System.Object)">
+            <summary>
+            Adds an <c>x-*</c> extension property to the schema.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.WithExtensionExample(Zaiets.JsonSchema.Net.JsonSchemaDocument,System.Object)">
+            <summary>
+            Adds an <c>x-example</c> extension with a single example value.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.WithExternalDocs(Zaiets.JsonSchema.Net.JsonSchemaDocument,System.String,System.String)">
+            <summary>
+            Adds an external documentation reference.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.AsReadOnly(Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>
+            Marks the schema as read-only (OpenAPI semantics).
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.AsWriteOnly(Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>
+            Marks the schema as write-only (e.g. password fields in OpenAPI).
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.AsDeprecated(Zaiets.JsonSchema.Net.JsonSchemaDocument,System.String)">
+            <summary>
+            Marks the schema element as deprecated.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.ToOpenApi30Nullable(Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>
+            Converts a Draft 7 schema that uses <c>anyOf: [{…}, {type:"null"}]</c>
+            to OpenAPI 3.0 style <c>nullable: true</c> on the base schema.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.ToOpenApi31(Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>
+            Produces an OpenAPI 3.1-compatible schema from a Draft 7 schema by
+            replacing <c>nullable: true</c> with a <c>type: ["T", "null"]</c> array
+            and stripping the <c>$schema</c> keyword.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.WithoutSchemaKeyword(Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>
+            Strips the <c>$schema</c> root keyword so the schema can be embedded
+            directly inside an OpenAPI document's <c>components/schemas</c> section.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.OpenApiSchemaExtensions.WithDiscriminator(Zaiets.JsonSchema.Net.JsonSchemaDocument,System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Adds an OpenAPI-style <c>discriminator</c> extension. Useful for polymorphic schemas.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaIgnoreAttribute">
+            <summary>
+            Excludes a property or type from JSON Schema generation.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaTitleAttribute">
+            <summary>
+            Sets the <c>title</c> keyword on the generated schema.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaDescriptionAttribute">
+            <summary>
+            Sets the <c>description</c> keyword on the generated schema.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaFormatAttribute">
+            <summary>
+            Overrides the <c>format</c> keyword on the generated schema.
+            Use <see cref="T:Zaiets.JsonSchema.Net.SchemaFormats"/> constants for well-known values.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaExampleAttribute">
+            <summary>
+            Adds <c>examples</c> to the generated schema. Values must be JSON-serializable primitives.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaDefaultAttribute">
+            <summary>
+            Sets the <c>default</c> keyword on the generated schema.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaReadOnlyAttribute">
+            <summary>
+            Marks a property as <c>readOnly: true</c> in the generated schema.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaWriteOnlyAttribute">
+            <summary>
+            Marks a property as <c>writeOnly: true</c> in the generated schema (e.g. passwords).
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaDeprecatedAttribute">
+            <summary>
+            Marks a property or type as <c>deprecated: true</c> in the generated schema.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.SchemaDeprecatedAttribute.Message">
+            <summary>Optional deprecation message (stored in the description when set).</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaIdAttribute">
+            <summary>
+            Sets the <c>$id</c> keyword on a type's generated schema.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaPatternAttribute">
+            <summary>
+            Overrides the <c>pattern</c> keyword on the generated schema.
+            Takes precedence over <see cref="T:System.ComponentModel.DataAnnotations.RegularExpressionAttribute"/>.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaRegistry">
+            <summary>
+            Thread-safe cache of generated <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/> instances keyed by CLR type.
+            Avoids regenerating the same schema multiple times in long-lived processes.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Register(System.Type,Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>Registers a schema for the given type. Silently skips if already registered.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Register``1(Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>Registers a schema for <typeparamref name="T"/>.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Get(System.Type)">
+            <summary>Returns the cached schema for the given type, or <c>null</c> if not found.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Get``1">
+            <summary>Returns the cached schema for <typeparamref name="T"/>, or <c>null</c>.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.TryGet(System.Type,Zaiets.JsonSchema.Net.JsonSchemaDocument@)">
+            <summary>Attempts to retrieve the cached schema.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Contains(System.Type)">
+            <summary>Returns <c>true</c> if a schema is already registered for the given type.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Contains``1">
+            <summary>Returns <c>true</c> if a schema is already registered for <typeparamref name="T"/>.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.GetOrGenerate(System.Type,System.Func{System.Type,Zaiets.JsonSchema.Net.JsonSchemaDocument})">
+            <summary>
+            Returns the cached schema if found; otherwise generates, caches, and returns a new one.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Remove(System.Type)">
+            <summary>Removes the cached schema for the given type.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaRegistry.Clear">
+            <summary>Clears all cached schemas.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.SchemaRegistry.Count">
+            <summary>Number of cached schemas.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.SchemaRegistry.All">
+            <summary>Read-only view of all cached schemas.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaTypes">
+            <summary>
+            Well-known JSON Schema type names.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaFormats">
+            <summary>
+            Well-known JSON Schema string format values.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.JsonSchemaVersion">
+            <summary>
+            Supported JSON Schema specification versions.
+            </summary>
+        </member>
+        <member name="F:Zaiets.JsonSchema.Net.JsonSchemaVersion.Draft7">
+            <summary>JSON Schema Draft 7 (http://json-schema.org/draft-07/schema#)</summary>
+        </member>
+        <member name="F:Zaiets.JsonSchema.Net.JsonSchemaVersion.Draft202012">
+            <summary>JSON Schema Draft 2020-12 (https://json-schema.org/draft/2020-12/schema)</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaValidator">
+            <summary>
+            Validates JSON instances against a <see cref="T:Zaiets.JsonSchema.Net.JsonSchemaDocument"/>.
+            Supports: type, required, properties, minLength, maxLength, pattern,
+            minimum, maximum, minItems, maxItems, uniqueItems, enum, anyOf, allOf, oneOf.
+            </summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaValidator.Validate(System.String,Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>Validates a JSON string against the schema.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaValidator.Validate``1(``0,Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>Validates a deserialized object against the schema.</summary>
+        </member>
+        <member name="M:Zaiets.JsonSchema.Net.SchemaValidator.Validate(System.Text.Json.JsonElement,Zaiets.JsonSchema.Net.JsonSchemaDocument)">
+            <summary>Validates a <see cref="T:System.Text.Json.JsonElement"/> against the schema.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.SchemaValidationResult">
+            <summary>
+            The result of validating a JSON instance against a schema.
+            </summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.ValidationError">
+            <summary>
+            Describes a single schema validation failure.
+            </summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.ValidationError.Path">
+            <summary>JSON Pointer to the failing location in the instance (e.g. <c>/address/city</c>).</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.ValidationError.Message">
+            <summary>Human-readable description of the failure.</summary>
+        </member>
+        <member name="P:Zaiets.JsonSchema.Net.ValidationError.SchemaKeyword">
+            <summary>The JSON Schema keyword that triggered this error.</summary>
+        </member>
+        <member name="T:Zaiets.JsonSchema.Net.TypeInspector">
+            <summary>
+            Internal reflection utilities for mapping CLR types to JSON Schema concepts.
+            </summary>
+        </member>
+    </members>
+</doc>
